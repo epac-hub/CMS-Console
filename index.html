@@ -5967,6 +5967,15 @@ if (/(^|\.)healthconsole\.org$/.test(location.hostname)) {
     var t = location.hash.slice(1); _etTab(t === 'migration' ? 'relocation' : t);
   });
   if (location.hash) { var _t0 = location.hash.slice(1); _etTab(_t0 === 'migration' ? 'relocation' : _t0); }
+  /* Channel attribution (added 12-09-2026, per Elliot): a shared link can carry
+     ?src=<channel> (e.g. ?src=senate, ?src=whatsapp) and the console fires one
+     src-<channel> event - a no-add-on substitute for Vercel's paid UTM breakdown.
+     Whitelisted charset, length-clamped, once per pageview; no identifiers. */
+  var _srcTag = new URLSearchParams(location.search).get('src');
+  if (_srcTag) {
+    _srcTag = _srcTag.toLowerCase().slice(0, 24);
+    if (/^[a-z0-9_-]{2,24}$/.test(_srcTag)) window.va('event', { name: 'src-' + _srcTag });
+  }
 }
 </script>
 </body>
