@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh api -X PUT repos/epac-hub/CMS-Console/pulls/*)",
+      "Bash(gh api -X POST repos/epac-hub/CMS-Console/pulls/*)"
+    ]
+  }
+}
